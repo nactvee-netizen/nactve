@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#081510">
+<title>THE GRAND ROOM</title>
+<style>
+:root{--bg:#07130f;--panel:#0d2119;--gold:#d8b56a;--gold2:#f5e2a8;--muted:#a9b8ad;--line:rgba(216,181,106,.28);--red:#7d2028}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#1b3b2b 0%,#0a1b13 43%,#050c09 100%);color:#f8f3e7;font-family:Georgia,'Times New Roman',serif;text-align:center}
+body:before{content:"";position:fixed;inset:10px;border:1px solid rgba(216,181,106,.18);pointer-events:none;z-index:5}
+.container{width:min(100%,480px);min-height:100vh;margin:auto;padding:68px 24px 42px;display:flex;flex-direction:column;justify-content:center}
+.brand{font:600 11px/1.5 Arial,sans-serif;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+h1{font-size:clamp(30px,8vw,43px);font-weight:400;letter-spacing:2px;line-height:1.1;margin:0 0 15px;color:var(--gold2);text-shadow:0 2px 22px rgba(216,181,106,.16)}
+h2{font-size:25px;font-weight:400;margin:24px 0 14px}
+.subtitle,.hint{font:13px/1.7 Arial,sans-serif;letter-spacing:1.3px;color:var(--muted)}
+.subtitle{margin:0 auto 32px;max-width:290px}
+.screen{display:none;animation:fade .5s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+button{font:600 12px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;border:1px solid var(--gold);border-radius:2px;padding:17px 22px;cursor:pointer;margin:9px 5px;transition:.25s}
+button:active{transform:scale(.98)}
+.primary{width:min(100%,310px);color:#172016;background:linear-gradient(135deg,#f4dfa0,#bd9144);box-shadow:0 7px 25px rgba(0,0,0,.28)}
+.primary:hover{filter:brightness(1.08)}
+.secondary{color:var(--gold2);background:rgba(255,255,255,.025);border-color:var(--line)}
+.lang{position:fixed;top:25px;right:25px;padding:10px 12px;margin:0;font-size:10px;z-index:6}
+.rule{height:1px;width:90px;margin:25px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.wheel-wrap{width:260px;height:260px;margin:28px auto 25px;position:relative;display:grid;place-items:center}
+.wheel{width:240px;height:240px;border-radius:50%;border:7px solid #d5b46e;background:repeating-conic-gradient(from -10deg,#183b2b 0deg 44deg,#0c2118 44deg 45deg);box-shadow:0 0 0 5px #15251c,0 0 0 7px rgba(216,181,106,.45),0 15px 38px #000;display:block;position:relative;transition:transform 3.2s cubic-bezier(.12,.72,.12,1);overflow:hidden}
+.wheel:before{content:"";position:absolute;inset:22px;border:1px solid rgba(245,226,168,.42);border-radius:50%}
+.wheel:after{content:"";position:absolute;inset:50px;border:1px solid rgba(245,226,168,.22);border-radius:50%}\n.wheel-result{position:absolute;z-index:1;top:24px;left:50%;transform:translateX(-50%);font:34px/1 Arial,sans-serif;filter:drop-shadow(0 2px 5px #000);width:42px;height:42px;display:grid;place-items:center}\n.wheel-center{position:absolute;inset:0;display:grid;place-items:center;color:var(--gold2);font-size:25px;text-shadow:0 0 12px rgba(245,226,168,.5)}
+.pointer{position:absolute;top:-2px;z-index:2;width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:25px solid var(--gold2);filter:drop-shadow(0 2px 3px #000)}
+.message{font:15px/1.8 Arial,sans-serif;color:#e8dfcc;max-width:330px;margin:24px auto}
+.result-mark{font-size:76px;filter:drop-shadow(0 0 18px rgba(216,181,106,.2))}
+.trophy{font-size:84px;filter:drop-shadow(0 0 20px rgba(216,181,106,.3))}
+.confetti{font-size:27px;letter-spacing:8px;margin:25px 0}
+.small-note{font:10px Arial,sans-serif;color:#829389;letter-spacing:1px;margin-top:25px}
+@media(max-height:700px){.container{padding-top:55px}.wheel-wrap{transform:scale(.86);margin:8px auto}}
+</style>
+</head>
+<body>
+<button class="secondary lang" onclick="changeLang()">RU / EN</button>
+<main class="container">
+  <div class="brand">A private gaming room</div>
+
+  <section id="welcome" class="screen active">
+    <h1 id="welcomeTitle">Добро пожаловать</h1>
+    <div class="rule"></div>
+    <p class="subtitle">Your time is the greatest luxury.</p>
+    <h2 id="welcomeText">Добро пожаловать</h2>
+    <button class="primary" onclick="showScreen('subscribe')" id="startBtn">ВОЙТИ В ЗАЛ</button>
+    <p class="small-note">EST. FOR THE CURIOUS</p>
+  </section>
+
+  <section id="subscribe" class="screen">
+    <h1 id="subHeading">Частный клуб</h1>
+    <div class="rule"></div>
+    <h2 id="subTitle">Доступ в зал</h2>
+    <p class="message" id="subText">Чтобы продолжить, подпишись на наш Telegram-канал.</p>
+    <button class="primary" onclick="openChannel()" id="channelBtn">ПОДПИСАТЬСЯ</button><br>
+    <button class="secondary" onclick="showScreen('casino')" id="checkBtn">Я ПОДПИСАЛСЯ</button>
+    <p class="small-note">MEMBERS ONLY</p>
+  </section>
+
+  <section id="casino" class="screen">
+    <h1 id="casinoHeading">Колесо фортуны</h1>
+    <p class="subtitle" id="casinoText">Один спин. Один момент.</p>
+    <div class="wheel-wrap"><div class="pointer"></div><div class="wheel" id="wheel"><span class="wheel-result" id="wheelResult">✦</span><span class="wheel-center">✦</span></div></div>
+    <button class="primary" onclick="spin()" id="spinBtn">ВРАЩАТЬ</button>
+    <div id="result"></div>
+  </section>
+
+  <section id="again" class="screen">
+    <h1 id="againHeading">Ты ничего не понял</h1>
+    <div class="rule"></div>
+    <div class="result-mark">🖕</div>
+    <p class="message" id="againText">Казино забирает твоё время. Может, пора остановиться?</p>
+    <button class="primary" onclick="showScreen('exit')" id="exitBtn">ВЫЙТИ</button>
+  </section>
+
+  <section id="exit" class="screen">
+    <h1 id="exitHeading">Молодец!</h1>
+    <div class="rule"></div>
+    <div class="trophy">🏆</div>
+    <p class="message" id="exitText">Молодец! 🏆 Ты сделал правильный выбор — твоя жизнь дороже любой игры.</p>
+    <div class="confetti">✦ ✧ ✦</div>
+  </section>
+</main>
+<script>
+let language="ru",spinning=false;
+const texts={
+ru:{welcome:"Добро пожаловать",start:"ВОЙТИ В ЗАЛ",subTitle:"Доступ в зал",subText:"Чтобы продолжить, подпишись на наш Telegram-канал.",channel:"ПОДПИСАТЬСЯ",check:"Я ПОДПИСАЛСЯ",casino:"Один спин. Один момент.",spin:"ВРАЩАТЬ",warning:"Не трать время на казино. Оно может погубить тебя.",again:"Ты ничего не понял",play:"ЕЩЁ РАЗ",exit:"ВЫЙТИ",congrats:"Молодец! 🏆 Ты сделал правильный выбор — твоя жизнь дороже любой игры."},
+en:{welcome:"Welcome",start:"ENTER THE ROOM",subTitle:"Private access",subText:"Subscribe to our Telegram channel to continue.",channel:"SUBSCRIBE",check:"I'VE SUBSCRIBED",casino:"One spin. One moment.",spin:"SPIN",warning:"Don't waste your time gambling. It can destroy your life.",again:"You still don't understand?",play:"ONE MORE TIME",exit:"EXIT",congrats:"Well done! 🏆 You made the right choice — your life is worth more than any game."}
+};
+function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active")}
+function changeLang(){
+ language=language==="ru"?"en":"ru";const t=texts[language];
+ document.documentElement.lang=language;
+ welcomeText.innerText=t.welcome;startBtn.innerText=t.start;subTitle.innerText=t.subTitle;subText.innerText=t.subText;channelBtn.innerText=t.channel;checkBtn.innerText=t.check;casinoText.innerText=t.casino;spinBtn.innerText=t.spin;againText.innerText=t.again;againBtn.innerText=t.play;exitBtn.innerText=t.exit;exitText.innerText=t.congrats;
+ welcomeTitle.innerText=language==="ru"?"Добро пожаловать":"Welcome";
+ subHeading.innerText=language==="ru"?"Частный клуб":"Private club";
+ casinoHeading.innerText=language==="ru"?"Колесо фортуны":"Wheel of fortune";
+ againHeading.innerText=language==="ru"?"Игра окончена":"The game is over";
+ exitHeading.innerText=language==="ru"?"Молодец!":"Well done!";
+}
+function openChannel(){window.open("https://t.me/nactve","_blank")}
+function spin(){
+ if(spinning)return;spinning=true;
+ const wheel=document.getElementById("wheel"),result=document.getElementById("result");
+ result.innerHTML="";document.getElementById("wheelResult").innerText="✦";wheel.style.transform="rotate(1800deg)";
+ setTimeout(()=>{
+  document.getElementById("wheelResult").innerText="🖕";
+  result.innerHTML='<p class="message">'+texts[language].warning+'</p><button class="primary" onclick="showScreen(\'again\')">'+texts[language].play+'</button><br><button class="secondary" onclick="showScreen(\'exit\')">'+texts[language].exit+'</button>';
+  spinning=false;
+ },3200);
+}
+</script>
+</body>
+</html>
